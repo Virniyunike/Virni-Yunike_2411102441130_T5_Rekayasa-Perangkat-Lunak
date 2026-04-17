@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>V-Stock Manager | Clean Code Version</title>
+    <style>
+        /* Modern Glassmorphism Blue Design */
+        :root {
+            --bg-blue: #0d47a1;
+            --card-blue: rgba(255, 255, 255, 0.9);
+            --accent-blue: #1976d2;
+            --text-blue: #01579b;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0d47a1 0%, #42a5f5 100%);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        .container {
+            background: var(--card-blue);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 24px;
+            width: 100%;
+            max-width: 380px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            color: var(--bg-blue);
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        input {
+            padding: 14px;
+            border: 2px solid #e3f2fd;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: 0.3s;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: var(--accent-blue);
+        }
+
+        button {
+            background: var(--bg-blue);
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: var(--accent-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(13, 71, 161, 0.3);
+        }
+
+        .product-list {
+            margin-top: 25px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px;
+            border-bottom: 1px solid #e3f2fd;
+            color: var(--text-blue);
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>V-Stock</h2>
+    
+    <div class="form-group">
+        <input type="text" id="productName">
+        <input type="number" id="productPrice">
+        <button id="btnSave">Simpan ke Inventori</button>
+    </div>
+
+    <div id="displayArea" class="product-list"></div>
+</div>
+
+<script>
+    /**
+     * CLEAN CODE PRINCIPLES:
+     * 1. Meaningful Naming (productName, formatRupiah, etc)
+     * 2. Single Responsibility Principle (SRP)
+     * 3. DOM Event Listeners
+     */
+
+    const products = [];
+    const btnSave = document.getElementById('btnSave');
+    const displayArea = document.getElementById('displayArea');
+
+    // Utility: Format mata uang Indonesia yang presisi
+    const formatRupiah = (amount) => {
+        return new Intl.NumberFormat('id-ID', {
+            style: 'currency',
+            currency: 'IDR',
+            minimumFractionDigits: 0
+        }).format(amount);
+    };
+
+    // Logic: Render ulang tampilan UI
+    const updateUI = () => {
+        displayArea.innerHTML = products.map(item => `
+            <div class="item">
+                <span>${item.name}</span>
+                <strong>${formatRupiah(item.price)}</strong>
+            </div>
+        `).join('');
+    };
+
+    // Main Action: Tambah Produk
+    const handleAddProduct = () => {
+        const nameField = document.getElementById('productName');
+        const priceField = document.getElementById('productPrice');
+
+        const name = nameField.value.trim();
+        const price = parseFloat(priceField.value);
+
+        if (name && !isNaN(price)) {
+            products.push({ name, price });
+            updateUI();
+
+            // Reset Input Fields
+            nameField.value = '';
+            priceField.value = '';
+            nameField.focus();
+        }
+    };
+
+    // Listener (Tanpa inline onclick)
+    btnSave.addEventListener('click', handleAddProduct);
+</script>
+
+</body>
+</html>
