@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <title>V-Stock Manager</title>
+    <style>
+        /* CSS Berantakan & Hardcoded */
+        body { background: #bbdefb; font-family: sans-serif; display: flex; justify-content: center; padding: 50px; }
+        .kotak { background: #e3f2fd; padding: 30px; border-radius: 20px; width: 350px; text-align: center; }
+        .inputan { width: 90%; padding: 10px; margin-bottom: 10px; border: 1px solid #1976d2; border-radius: 8px; }
+        .tombol { background: #1565c0; color: white; border: none; padding: 12px; width: 100%; border-radius: 8px; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="kotak">
+        <h2 style="color: #0d47a1;">V-Stock</h2>
+        <input type="text" id="i1" class="inputan" placeholder="Nama">
+        <input type="number" id="i2" class="inputan" placeholder="Harga">
+        <button class="tombol" onclick="tambah()">SIMPAN DATA</button>
+        <div id="hasil" style="margin-top: 20px; text-align: left;"></div>
+    </div>
+
+    <script>
+        // Pelanggaran: Global Var & Penamaan Buruk
+        var list_data = [];
+        function tambah() {
+            var n = document.getElementById('i1').value;
+            var h = document.getElementById('i2').value;
+
+            // Pelanggaran: Logika & UI digabung (SRP Violation)
+            if(n != "") {
+                list_data.push({nama: n, harga: h});
+                var str = "";
+                for(var i=0; i<list_data.length; i++) {
+                    // Pelanggaran: Concatenation manual & No formatting
+                    str += "<div style='border-bottom: 1px solid #90caf9; padding: 10px; color: #0d47a1;'>" + list_data[i].nama + " - Rp " + list_data[i].harga + "</div>";
+                }
+                document.getElementById('hasil').innerHTML = str;
+            }
+        }
+    </script>
+</body>
+</html>
